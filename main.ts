@@ -1,5 +1,4 @@
 radio.onReceivedValue(function (info, wert) {
-    music.play(music.tonePlayable(523, music.beat(BeatFraction.Whole)), music.PlaybackMode.UntilDone)
     if (info == "kurve") {
         kurve_get = wert
         kurve_rad = Math.round(Math.map(kurve_get, -45, 45, -255, 255))
@@ -92,12 +91,12 @@ control.inBackground(function () {
         DigitalPin.P2,
         PingUnit.Centimeters
         )
-        basic.showNumber(abstand)
-        if (abstand < 5) {
-            music.play(music.tonePlayable(262, music.beat(BeatFraction.Whole)), music.PlaybackMode.UntilDone)
-        }
+        led.plotBarGraph(
+        abstand,
+        100
+        )
         strip.rotate(1)
         strip.show()
-        basic.pause(1000)
+        basic.pause(2000)
     }
 })
